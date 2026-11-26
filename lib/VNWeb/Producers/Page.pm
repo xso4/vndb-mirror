@@ -38,7 +38,7 @@ sub info_ {
         join_ ' - ', sub { a_ href => $_->{url2}, $_->{label} }, $p->{vislinks}->@*;
     };
 
-    my $s = fu->SQL('SELECT id, title FROM', STAFF_ALIAST, 'WHERE aid = main AND prod =', $p->{id})->rowh;
+    my $s = fu->SQL('SELECT id, title FROM', STAFF_ALIAST, 'WHERE aid = main AND not hidden AND prod =', $p->{id})->rowh;
     my @rel;
     push @rel, [ 'Staff entry', [[ $s->{id}, $s ]] ] if $s->{id};
 
@@ -146,6 +146,9 @@ sub vns_($p) {
 
 FU::get qr{/$RE{prev}(?:/(vn|rel))?}, sub($id, $rev=0, $tab='') {
     my $p = db_entry $id, $rev;
+    use Data::Dumper;
+    say "GET $id:";
+    say Dumper(\$p);
     fu->notfound if !$p;
     enrich_vislinks p => 0, $p;
 
