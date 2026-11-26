@@ -1,4 +1,5 @@
 # This is for user-visible changes only and powers the list at https://vndb.org/changes
+20261126 New formats for external links to [url=https://subscribestar.art/lusthunter]SubcribeStar[/url] and [url=https://www.patreon.com/ilsproductions/posts/toxicity-0-21-0-166621091]Patreon Posts[/url] are now recognized, and a [url=https://vndb.org/p10070]bug with a producer[/url] has been solved.
 20261119 The new format for links to [url=https://www.getchu.com/item/1300996/]Getchu.com[/url] are now recognized; also changed the contact email address.
 20261104 External links to JAST USA (jastusa.com) are now handled as JAST Store (jaststore.com), with region USA.
 20260303 New-ish contributors are now marked as a green link in edit histories
