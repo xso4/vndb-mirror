@@ -148,6 +148,36 @@ sub _info_table_ {
         td_ class => 'key', sub { a_ href => "/$_->{group}", $_->{groupname} };
         td_ sub { join_ ', ', sub { a_ href => "/$_->{tid}", $_->{name} }, $_->{traits}->@* };
     } for @groups;
+    tr_ sub {
+        my $trail = fu->sql(q{
+            (   SELECT date, fmtip(by_ip) as ip, action
+                  FROM audit_log 
+                 WHERE affected_uid = $1
+                   AND date >= (now() - '3 months'::interval)
+                   AND action in ('login', 'bad password', 'password change', 'username change',  'email change request')
+              ORDER BY date DESC
+            )UNION ALL 
+            (   SELECT registered as date, fmtip(ip), 'registered' AS action
+                  FROM users u
+            INNER JOIN users_shadow us ON u.id = us.id
+                 WHERE u.id = $1 AND ip IS NOT NULL
+            )
+        }, $u->{id})->allh;
+        td_ sub {
+            span_ style => 'cursor:help', title => 'Selected events from the last 3 months', 'Audit trail ℹ︎';
+        };
+        td_ sub {
+            ul_ style => 'margin-left: 18px', sub {
+                li_ sub {
+                    my $dt = fmtdate($_->{date}, 'full');
+                    txt_ $_->{action};
+                    em_ " on ";
+                    txt_ $_->{ip};
+                    small_ " ($dt)";
+                } for $trail->@*;
+            }
+        };
+    } if auth->permUsermod;
 }
 
 

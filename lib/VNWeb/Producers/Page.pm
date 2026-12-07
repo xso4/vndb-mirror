@@ -146,9 +146,6 @@ sub vns_($p) {
 
 FU::get qr{/$RE{prev}(?:/(vn|rel))?}, sub($id, $rev=0, $tab='') {
     my $p = db_entry $id, $rev;
-    use Data::Dumper;
-    say "GET $id:";
-    say Dumper(\$p);
     fu->notfound if !$p;
     enrich_vislinks p => 0, $p;
 
