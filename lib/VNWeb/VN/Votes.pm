@@ -18,6 +18,11 @@ sub listing_($opt, $count, $lst) {
                 td_ class => 'tc2', fmtvote $_->{vote};
                 td_ class => 'tc3', sub {
                     small_ 'hidden' if $_->{c_private};
+                    span_ sub {
+                        txt_ ' (';
+                        user_ $_;
+                        txt_ ')';
+                    } if $_->{c_private} and auth->isMod;
                     user_ $_ if !$_->{c_private};
                 };
             } for @$lst;
