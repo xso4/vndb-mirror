@@ -154,17 +154,18 @@ sub _info_table_ {
                   FROM audit_log 
                  WHERE affected_uid = $1
                    AND date >= (now() - '3 months'::interval)
-                   AND action in ('login', 'bad password', 'password change', 'username change',  'email change request')
+                   AND (action in ('login', 'bad password', 'password change', 'username change') 
+                        OR starts_with(action, 'email change'))
               ORDER BY date DESC
             )UNION ALL 
             (   SELECT registered as date, fmtip(ip), 'registered' AS action
                   FROM users u
             INNER JOIN users_shadow us ON u.id = us.id
-                 WHERE u.id = $1 AND ip IS NOT NULL
+                 WHERE u.id = $1
             )
         }, $u->{id})->allh;
         td_ sub {
-            span_ style => 'cursor:help', title => 'Selected events from the last 3 months', 'Audit trail ℹ︎';
+            span_ style => 'cursor:help', title => 'Selected events of the last 3 months', 'Audit trail ℹ︎';
         };
         td_ sub {
             ul_ style => 'margin-left: 18px', sub {
@@ -172,7 +173,7 @@ sub _info_table_ {
                     my $dt = fmtdate($_->{date}, 'full');
                     txt_ $_->{action};
                     em_ " on ";
-                    txt_ $_->{ip};
+                    $_->{ip} ? txt_ $_->{ip} : txt_ 'unknown IP';
                     small_ " ($dt)";
                 } for $trail->@*;
             }
